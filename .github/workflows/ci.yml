@@ -1,0 +1,35 @@
+# The practice check in each tapmerge-sandbox-* repository. The sandbox harness
+# controls it through the branch name, so there is nothing to parse:
+#   …-fail-…       the check fails
+#   …-slow-120-…   the check passes after 120 seconds
+#   anything else  the check passes after 5 seconds
+# Required by the sandbox repos' "Protect main" ruleset under the name "ci".
+name: ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    # Same switch as github-watch (docs/plans/ci-runner.md): the repository
+    # variable CI_RUNNER=self-hosted sends this check to the organization's
+    # Mac mini pool; deleting the variable returns it to GitHub's machines.
+    runs-on: ${{ vars.CI_RUNNER == 'self-hosted' && fromJSON('["self-hosted","macOS","ARM64","mac-mini"]') || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    steps:
+      - name: behave as the branch name asks
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          case "$BRANCH" in
+            *-fail-*)
+              echo "branch asks for a failure"; exit 1 ;;
+            *-slow-*)
+              secs=$(printf '%s' "$BRANCH" | sed -E 's/.*-slow-([0-9]+)-.*/\1/')
+              echo "branch asks for a slow pass: ${secs}s"; sleep "$secs" ;;
+            *)
+              echo "quick pass"; sleep 5 ;;
+          esac
