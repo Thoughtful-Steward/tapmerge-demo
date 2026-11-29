@@ -12,3 +12,5 @@ Nothing here is real code; every pull request is safe to merge or send back.
 ## Watering
 
 Water in the morning.
+
+A reminder comes at 8 in the morning.
