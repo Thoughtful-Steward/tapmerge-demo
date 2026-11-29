@@ -8,6 +8,7 @@ Nothing here is real code; every pull request is safe to merge or send back.
 - Tomato
 - Basil
 - Lettuce
+- Peppers
 
 ## Watering
 
