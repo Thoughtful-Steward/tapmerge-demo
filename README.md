@@ -12,6 +12,6 @@ Nothing here is real code; every pull request is safe to merge or send back.
 
 ## Watering
 
-Water in the morning.
+Water in the morning, and again in the evening on hot days.
 
 A reminder comes at 8 in the morning.
