@@ -77,6 +77,6 @@ The fictional content below is used by the demo pull requests.
 
 ## Watering
 
-Water in the morning.
+Water in the morning, and again in the evening on hot days.
 
 A reminder comes at 8 in the morning.
