@@ -74,6 +74,7 @@ The fictional content below is used by the demo pull requests.
 - Basil
 - Lettuce
 - Peppers
+- Carrots
 
 ## Watering
 
