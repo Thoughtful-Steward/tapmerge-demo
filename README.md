@@ -80,3 +80,7 @@ The fictional content below is used by the demo pull requests.
 Water in the morning.
 
 A reminder comes at 8 in the morning.
+
+## Harvest
+
+Pick tomatoes when they are fully red.
